@@ -1,58 +1,80 @@
-# 📈 Análise e Painel de Controle SaaS — Central de Inteligência de Negócios
+# SaaS Dashboard — Painel de Gestão e Análise
 
 [![Live Demo](https://img.shields.io/badge/Live_App-Experimente-2ea44f?style=for-the-badge&logo=vercel)](https://saa-s-dashboard-eta.vercel.app/)
 [![Portfolio](https://img.shields.io/badge/Autor-Flamarion_França-007acc?style=for-the-badge&logo=render)](https://meu-porfolio-two.vercel.app/)
 
-> **Núcleo do Ecossistema:** O *Painel de Controle SaaS* funciona como o mecanismo centralizado de Business Intelligence (BI) da plataforma. Ele agrega fluxos de receita, volumes de transações, crescimento de usuários da plataforma e desempenho dos comerciantes gerados em toda a plataforma. **[Meu Delivery](https://meu-delivery-eight.vercel.app/)** and **[Meu Delivery Provedor](https://meu-delivery-provedor.vercel.app/)**, powered by **Meu Delivery Server**.
+O **SaaS Dashboard** é um painel autenticado que consulta a API do Meu Delivery Server para exibir indicadores e análises do estabelecimento autenticado, além de oferecer telas de consulta de clientes e produtos, edição de produtos e preferências da conta. Os dados são carregados pela API ao acessar as telas; os indicadores não são uma agregação global da plataforma nem uma atualização em tempo real.
 
 ---
 
-## ⚡ Demonstração interativa em tempo real
+## Demonstração
 
-Explore as análises da plataforma e os controles de gerenciamento diretamente no seu navegador:
+Explore a aplicação publicada e as aplicações relacionadas:
 
-* 🌐 **Applicação SaaS em tempo real:** [https://dashboard-project-nu-one.vercel.app/](https://saa-s-dashboard-eta.vercel.app/) 
-* 🛒 **Aplicativo para clientes em tempo real (Fonte de dados):** [https://meu-delivery-eight.vercel.app/](https://meu-delivery-eight.vercel.app/)
+* 🌐 **SaaS Dashboard:** [https://saa-s-dashboard-eta.vercel.app/](https://saa-s-dashboard-eta.vercel.app/)
+* 🛒 **Aplicativo para clientes:** [https://meu-delivery-eight.vercel.app/](https://meu-delivery-eight.vercel.app/)
 * 💼 **Portfólio do Desenvolvedor:** [https://meu-porfolio-two.vercel.app/](https://meu-porfolio-two.vercel.app/)
 
 🔑 **Credenciais de acesso à demonstração:**
-* **Admin 1:** `admin1@example.com` | 
-* **Admin 2:** `admin2@example.com` | Todas as senhas já vem como padrão no input
-* **Admin 2:** `admin2@example.com` | 
+* **Administrador:** `admin1@example.com`
+* **Senha:** `password123`
 
-> 💡 **Fluxo de teste sugerido:** Faça login com uma das credenciais acima, navegue pelo painel de análise em tempo real, teste a alternância de internacionalização em tempo real (`i18next`), examine os módulos de gerenciamento de lojistas e clientes, e teste os formulários de configuração validados por esquema.
+As credenciais são preenchidas automaticamente na tela de login.
+
+> 💡 **Fluxo de teste sugerido:** Faça login, navegue pelo dashboard e pela página de analytics, alterne o idioma entre inglês e português, consulte clientes e produtos, edite um produto e explore as configurações de perfil e preferências.
 ---
 
-## 🌟 Destaques Técnicos e Decisões de Engenharia
+## Funcionalidades e tecnologias
 
-Desenvolvido com **Vite**, **React**, **TypeScript**, **Tailwind CSS** e **Zod**, este painel demonstra como estruturar ferramentas de inteligência corporativa prontas para produção, contando com rigorosa segurança de tipos, sistemas de interface modulares e prontidão para uso global:
+Desenvolvido com **Vite**, **React**, **TypeScript** e **Tailwind CSS**, o painel inclui:
 
-* **⚡ Infraestrutura otimizada com Vite + Tailwind:** Oferece pacotes (bundles) de tamanho reduzido, *Hot Module Replacement* (HMR) instantâneo e uma arquitetura de layout responsivo baseada em classes utilitárias (*utility-first*).
-* **🛡️ Validação de formulários e esquemas com segurança de tipos (*type-safe*):** Utiliza **React Hook Form** em conjunto com a inferência de esquemas do **Zod** para garantir uma verificação rigorosa de dados em tempo de execução e um tratamento de erros robusto nos painéis de configuração da plataforma.
-* **🌐 Internacionalização (i18n) de nível corporativo:** Suporte para alternância de idioma em tempo real (inglês e português) por meio do `i18next`, com carregamento modular de namespaces de tradução.
-* **🎨 Sistema de design escalável:** Componentes de interface (UI) reutilizáveis ​​e acessíveis, construídos com **Lucide React** e abstrações do Tailwind CSS, assegurando consistência visual em visualizações analíticas complexas.
-* **📊 Agregação de dados do ecossistema:** Desenvolvido para ingerir, processar e exibir, em tempo real, volumes de pedidos, acompanhamento financeiro e métricas de desempenho da plataforma.
+* **Dashboard e analytics:** indicadores, gráficos de receita e pedidos e distribuição por categoria, usando endpoints da API associados ao estabelecimento autenticado.
+* **Clientes e produtos:** consulta e busca de clientes; consulta, filtragem e edição de produtos. A interface do painel não oferece cadastro nem remoção de produtos.
+* **Edição de produtos validada:** o formulário de edição usa **React Hook Form** e **Zod**.
+* **Configurações da conta:** edição de perfil, idioma e fuso horário.
+* **Internacionalização:** alternância entre inglês e português com `i18next`.
+* **Interface:** componentes React e ícones Lucide, com estilos utilitários do Tailwind CSS.
 
 ---
 
-## 🏛️ Arquitetura de Ecossistema e Agregação de Dados
+## Integração com a API
 
 ```text
-  ┌───────────────────────────┐         ┌───────────────────────────┐
-  │   Meu Delivery (Cliente)  │         │   Meu Delivery Provedor   │
-  │  (Transações de clientes) │         │  (Operações com Lojistas) │
-  └─────────────┬─────────────┘         └─────────────┬─────────────┘
-                │                                     │
-                └──────────────────┬──────────────────┘
-                                   │
-                                   ▼
-                      ┌───────────────────────────┐
-                      │    Meu Delivery Server    │
-                      │     (API centralizada)    │
-                      └────────────┬──────────────┘
-                                   │
-                                   ▼
-                      ┌───────────────────────────┐
-                      │  Painel de Controle SaaS  │
-                      │ (Central de Análise e BI) │
-                      └───────────────────────────┘
+┌───────────────────────────┐       ┌───────────────────────────┐
+│  SaaS Dashboard           │ ────▶ │  Meu Delivery Server      │
+│  Indicadores e gestão     │ ◀──── │  API e dados do sistema   │
+└───────────────────────────┘       └───────────────────────────┘
+```
+
+O painel envia solicitações autenticadas à API, que fornece os dados do estabelecimento associado à sessão. Os gráficos e indicadores são consultados ao carregar as telas.
+
+## Executar localmente
+
+Requer Node.js e npm. A partir do diretório deste projeto:
+
+```bash
+npm install
+```
+
+Crie um arquivo `.env` na raiz do projeto:
+
+```env
+VITE_API_URL=http://localhost:3003
+VITE_ORDER_NOTIFICATION_URL=http://localhost:5174/orders
+```
+
+`VITE_API_URL` deve apontar para a raiz do Meu Delivery Server. `VITE_ORDER_NOTIFICATION_URL` é o endereço da página de pedidos do Provider, aberta ao selecionar uma notificação de pedido; ajuste a URL conforme o endereço local ou publicado do Provider.
+
+Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+Outros comandos disponíveis:
+
+```bash
+npm run build
+npm run preview
+npm run lint
+```

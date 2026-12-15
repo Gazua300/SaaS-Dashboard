@@ -1,14 +1,27 @@
-import type { ReactNode } from "react"
+import { lazy, Suspense, type ReactNode } from "react"
 import { createBrowserRouter, Navigate } from "react-router-dom"
 import { useAuth } from "@/context/AuthContext"
-import LoginPage from "@/pages/login/LoginPage"
-import AnalyticsPage from "@/pages/analytics/AnalyticsPage"
-import CustomersPage from "@/pages/customers/CustomersPage"
-import DashboardPage from "@/pages/dashboard/DashboardPage"
 import NotFoundPage from "@/pages/not-found/NotFoundPage"
-import ProductsPage from "@/pages/products/ProductsPage"
-import SettingsPage from "@/pages/settings/SettingsPage"
 import AppLayout from "@/layouts/AppLayout"
+
+const LoginPage = lazy(() => import("@/pages/login/LoginPage"))
+const AnalyticsPage = lazy(() => import("@/pages/analytics/AnalyticsPage"))
+const CustomersPage = lazy(() => import("@/pages/customers/CustomersPage"))
+const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage"))
+const ProductsPage = lazy(() => import("@/pages/products/ProductsPage"))
+const SettingsPage = lazy(() => import("@/pages/settings/SettingsPage"))
+
+function PageLoader() {
+    return (
+        <div className="min-h-[200px] flex items-center justify-center text-slate-500">
+            Loading...
+        </div>
+    )
+}
+
+function LazyPage({ children }: { children: ReactNode }) {
+    return <Suspense fallback={<PageLoader />}>{children}</Suspense>
+}
 
 
 
@@ -41,7 +54,7 @@ function ProtectedRoute({ children }:ProtectedRouteProps){
 const router = createBrowserRouter([
     {
         path: 'login',
-        element: <LoginPage/>,
+        element: <LazyPage><LoginPage /></LazyPage>,
     },
     {
         path: '/',
@@ -54,23 +67,23 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <DashboardPage/>,
+                element: <LazyPage><DashboardPage /></LazyPage>,
             },
             {
                 path: 'analytics',
-                element: <AnalyticsPage/>
+                element: <LazyPage><AnalyticsPage /></LazyPage>
             },
             {
                 path: 'customers',
-                element: <CustomersPage/>
+                element: <LazyPage><CustomersPage /></LazyPage>
             },
             {
                 path: 'products',
-                element: <ProductsPage/>
+                element: <LazyPage><ProductsPage /></LazyPage>
             },
             {
                 path: 'settings',
-                element: <SettingsPage/>
+                element: <LazyPage><SettingsPage /></LazyPage>
             }
         ]
     }
