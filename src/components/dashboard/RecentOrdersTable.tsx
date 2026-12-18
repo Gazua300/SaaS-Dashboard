@@ -12,6 +12,13 @@ export default function RecentOrdersTable(){
     const { t } = useTranslation()
     const [orders, setOrders] = useState<RecentOrder[]>([])
     const [loading, setLoading] = useState<boolean>(true)
+    const paymentStatusLabels = {
+        APPROVED: "Approved",
+        PENDING: "Pending",
+        REJECTED: "Rejected",
+        EXPIRED: "Expired",
+        CANCELLED: "Cancelled"
+    } as const
 
     
 
@@ -44,33 +51,35 @@ export default function RecentOrdersTable(){
                 </thead>
 
                 <tbody>
-                    {orders.map((order)=>(
-                        <tr
-                            key={order.id}
-                            className="border-b border-slate-100">
-                            
-                            <td className="py-4">{order.username}</td>
-                            <td className="py-4">{t(order.product)}</td>
-                            <td className="py-4">$ {order.total}</td>
+                    {orders.map((order)=>{
+                        const status = order.payment_status
+                        const statusLabel = status
+                            ? paymentStatusLabels[status]
+                            : 'No payments'
 
-                            <td>
-                                <span className={
-                                    order.state === "FINISHED"
-                                        ? "rounded-full bg-green-100 px-3 py-1 text-sm text-green-700"
-                                        : order.state === "EXPIRED"
-                                            ? "rounded-full bg-red-100 px-3 py-1 text-sm text-red-700"
-                                            : "rounded-full bg-yellow-100 px-3 py-1 text-sm text-yellow-700"
-                                }>
-                                    {order.state === "FINISHED"
-                                        ? t("Completed")
-                                        : order.state === "EXPIRED"
-                                            ? t("Expired")
-                                            : t("Pending")}
-                                </span>                                
-                            </td>
+                        const statusClass = 
+                            status === "APPROVED"
+                                ? "rounded-full bg-green-100 px-3 py-1 text-sm text-green-700"
+                                : status === "REJECTED" || status === "EXPIRED" || status === "CANCELLED"
+                                    ? "rounded-full bg-red-100 px-3 py-1 text-sm text-red-700"
+                                    : "rounded-full bg-yellow-100 px-3 py-1 text-sm text-yellow-700"
 
-                        </tr>
-                    ))}
+                        return(
+                            <tr
+                                key={order.id}
+                                className="border-b border-slate-100"
+                            >
+                                <td className="py-4">{order.username}</td>
+                                <td className="py-4">{order.product}</td>
+                                <td className="py-4">{order.total}</td>
+                                <td>
+                                    <span className={statusClass}>
+                                        {t(statusLabel)}
+                                    </span>
+                                </td>
+                            </tr>
+                        )
+                    })}
                 </tbody>
             </table>
         </div>

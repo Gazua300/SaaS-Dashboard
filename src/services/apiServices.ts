@@ -23,6 +23,7 @@ export interface RecentOrder {
   quantity:number
   total:number
   state: 'REQUESTED' | 'FINISHED' | 'EXPIRED'
+  payment_status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'EXPIRED' | 'CANCELLED' | null
 }
 
 export interface OrdersByMonth {

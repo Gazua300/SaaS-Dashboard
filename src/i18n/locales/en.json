@@ -19,6 +19,13 @@
     "enabledMessage": "{{feature}} active",
     "disabledMessage": "{{feature}} inactive",
 
+    "Approved": "Approved",
+    "Pending": "Pending",
+    "Rejected": "Rejected",
+    "Expired": "Expired",
+    "Cancelled": "Cancelled",
+    "No payments": "No payments",
+
     "jan": "Jan",
     "feb": "Feb",
     "mar": "Mar",
