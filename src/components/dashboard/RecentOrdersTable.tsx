@@ -55,12 +55,18 @@ export default function RecentOrdersTable(){
 
                             <td>
                                 <span className={
-                                    order.state === 'FINISHED'
-                                    ? 'rounded-full bg-green-100 px-3 py-1 text-sm text-green-700'
-                                    : 'rounded-full bg-yellow-100 px-3 py-1 text-sm text-yellow-700'
+                                    order.state === "FINISHED"
+                                        ? "rounded-full bg-green-100 px-3 py-1 text-sm text-green-700"
+                                        : order.state === "EXPIRED"
+                                            ? "rounded-full bg-red-100 px-3 py-1 text-sm text-red-700"
+                                            : "rounded-full bg-yellow-100 px-3 py-1 text-sm text-yellow-700"
                                 }>
-                                    {t(order.state === 'REQUESTED' ? 'Pending' : 'Completed')}
-                                </span>
+                                    {order.state === "FINISHED"
+                                        ? t("Completed")
+                                        : order.state === "EXPIRED"
+                                            ? t("Expired")
+                                            : t("Pending")}
+                                </span>                                
                             </td>
 
                         </tr>

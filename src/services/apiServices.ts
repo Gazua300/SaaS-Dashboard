@@ -22,7 +22,7 @@ export interface RecentOrder {
   product:string
   quantity:number
   total:number
-  state: 'REQUESTED' | 'FINISHED'
+  state: 'REQUESTED' | 'FINISHED' | 'EXPIRED'
 }
 
 export interface OrdersByMonth {

@@ -3,8 +3,9 @@
 
     "Dashboard": "Painel",
     "Recent Orders": "Pedidos Recentes",
-    "completed": "completo",
-    "pending": "pendente",
+    "Completed": "Completo",
+    "Pending": "Pendente",
+    "Expired": "Expirado",
     "Premium Plan": "Plano Premium",
     "Starter Plan": "Plano Inicial",
     "Business Plan": "Plano de Negócios",
