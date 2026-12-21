@@ -10,6 +10,7 @@ import {
 import { analyticsService, type CategoryData } from "@/services/apiServices"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import { formatCurrency } from "@/lib/formatCurrency"
 
 
 
@@ -54,7 +55,8 @@ export default function CategoryPieChart(){
                             dataKey='value'
                             nameKey='name'
                             outerRadius={110}
-                            label>
+                            label={({ percent }: any) => `${((percent ?? 0) * 100).toFixed(0)}%`}
+                        >
                             
                             {data.map((_, index)=>(
                                 <Cell
@@ -62,7 +64,7 @@ export default function CategoryPieChart(){
                                     fill={COLORS[index % COLORS.length]}/>
                             ))}
                         </Pie>
-                        <Tooltip/>
+                        <Tooltip formatter={(value) => [formatCurrency(Number(value)), t('Revenue')]} />
                         <Legend/>
                     </PieChart>
                 </ResponsiveContainer>

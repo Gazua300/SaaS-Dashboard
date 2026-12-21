@@ -20,7 +20,7 @@ export default function OrdersChart() {
     const [chartData, setChartData] = useState<OrdersByMonth[]>([])
     const months = [
         "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
-        "Jul", "Aug", "Sep", "Oct", "Nove", "Dec"
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
     ]
 
 
@@ -58,9 +58,9 @@ export default function OrdersChart() {
 
                         <XAxis dataKey="month" />
 
-                        <YAxis />
+                        <YAxis allowDecimals={false} />
 
-                        <Tooltip />
+                        <Tooltip formatter={(value) => [value, t('Orders')]} />
 
                         <Bar
                             dataKey="orders"

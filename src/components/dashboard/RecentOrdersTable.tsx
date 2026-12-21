@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { orderService, type RecentOrder } from "@/services/apiServices"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import { formatCurrency } from "@/lib/formatCurrency"
 
 
 
@@ -71,7 +72,7 @@ export default function RecentOrdersTable(){
                             >
                                 <td className="py-4">{order.username}</td>
                                 <td className="py-4">{order.product}</td>
-                                <td className="py-4">{order.total}</td>
+                                <td className="py-4">{formatCurrency(order.total)}</td>
                                 <td>
                                     <span className={statusClass}>
                                         {t(statusLabel)}

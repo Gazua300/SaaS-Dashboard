@@ -20,7 +20,7 @@ export default function RevenueChart(){
     const [data, setData] = useState<RevenueData[]>([])
     const months = [
         "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
-        "Jul", "Aug", "Sep", "Oct", "Nove", "Dec"
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
     ]
 
 

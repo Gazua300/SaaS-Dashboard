@@ -3,6 +3,7 @@ import StatCard from "@/components/ui/StatCard"
 import { analyticsService, type DashboardStatistics } from "@/services/apiServices"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import { formatCurrency } from "@/lib/formatCurrency"
 
 
 
@@ -34,7 +35,7 @@ export default function AnalyticsStats(){
                 <StatCard
                     key={stat.title}
                     title={t(stat.title)}
-                    value={stat.title === 'Revenue' ? `R$ ${stat.value}` : stat.value }/>
+                    value={stat.title === 'Revenue' ? formatCurrency(stat.value) : stat.value}/>
             ))}
         </section>
     )

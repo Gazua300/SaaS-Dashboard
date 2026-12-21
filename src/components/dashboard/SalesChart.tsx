@@ -11,6 +11,7 @@ import {
 } from 'recharts'
 import { useTranslation } from "react-i18next"
 import { toast } from 'sonner'
+import { formatCurrency } from '@/lib/formatCurrency'
 
 
 
@@ -20,7 +21,7 @@ export default function SalesChart(){
     const [data, setData] = useState<RevenueData[]>([])
     const months = [
         "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
-        "Jul", "Aug", "Sep", "Oct", "Nove", "Dec"
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
     ]
 
 
@@ -52,7 +53,7 @@ export default function SalesChart(){
 
                     <YAxis/>
 
-                    <Tooltip/>
+                    <Tooltip formatter={(value) => [formatCurrency(Number(value)), t('Revenue')]} />
 
                     <Line
                         type='monotone'
